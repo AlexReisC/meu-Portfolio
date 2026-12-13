@@ -136,7 +136,7 @@ address {
   font-style: normal;
 }
 
-/* Selection (defined in tokens, but here for specificity) */
+/* Selection */
 ::selection {
   background-color: var(--color-accent);
   color: var(--color-bg);

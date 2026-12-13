@@ -1,0 +1,127 @@
+/**
+ * Animation Styles — Fade-in up, transitions, reduced motion
+ */
+
+/* ==========================================================================
+   Base Transitions — Applied globally for theme switching
+   ========================================================================== */
+
+* {
+  transition: var(--transition-colors);
+}
+
+/* Disable transitions during initial theme application to prevent flash */
+html:not([data-theme-ready]) * {
+  transition: none;
+}
+
+/* ==========================================================================
+   Fade-in Up Animation — For scroll-triggered animations
+   ========================================================================== */
+
+[data-animate] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 600ms cubic-bezier(0.4, 0, 0.2, 1), transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-animate].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger support via CSS variable */
+[data-animate] {
+  transition-delay: calc(var(--delay, 0) * 1ms);
+}
+
+/* ==========================================================================
+   Reduced Motion — Respect user preference
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-animate] {
+    opacity: 1;
+    transform: translateY(0);
+    transition: none !important;
+  }
+
+  /* Disable all transitions/animations */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Hover/Focus Elevation — For interactive elements
+   ========================================================================== */
+
+.card,
+.btn,
+.social-link,
+.contact-link,
+.project-link,
+.theme-toggle {
+  will-change: transform, box-shadow;
+}
+
+/* ==========================================================================
+   Theme Transition — Smooth color transitions
+   ========================================================================== */
+
+html[data-theme-ready] * {
+  transition: var(--transition-colors);
+}
+
+/* ==========================================================================
+   Loading States
+   ========================================================================== */
+
+.loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-border) 25%,
+    var(--color-bg-elevated) 50%,
+    var(--color-border) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    background: var(--color-border);
+  }
+}
+
+/* ==========================================================================
+   Focus Ring — Consistent focus styles
+   ========================================================================== */
+
+*:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 var(--focus-ring-width) var(--color-bg),
+    0 0 0 calc(var(--focus-ring-width) + var(--focus-ring-offset)) var(--focus-ring-color);
+}
+
+/* Remove focus ring for mouse users (only show for keyboard) */
+*:focus:not(:focus-visible) {
+  box-shadow: none;
+}

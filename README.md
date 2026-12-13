@@ -1,43 +1,67 @@
-# Astro Starter Kit: Minimal
+# Portfólio — Alex Reis Cavalcante
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Site portfólio pessoal em **HTML, CSS e JavaScript vanilla** (sem frameworks, sem build step).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## 📁 Estrutura
 
 ```text
 /
+├── index.html              # Página única (single-page)
+├── CLAUDE.md               # Diretrizes do projeto
 ├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── alex_reis_dev_cv.pdf   # Currículo para download
+│   ├── favicon.svg / .ico
+│   ├── apple-touch-icon.png
+│   └── site.webmanifest
+├── assets/
+│   ├── css/
+│   │   ├── tokens.css       # Design tokens (cores, tipografia, espaçamento, transições)
+│   │   ├── reset.css        # CSS reset moderno
+│   │   ├── components.css   # Botões, cards, tags, links
+│   │   ├── layout.css       # Container, grid, sections, header, footer
+│   │   └── animations.css   # Fade-in-up, stagger, hover
+│   └── js/
+│       ├── theme.js         # Tema claro/escuro, persistência, header scroll
+│       ├── animations.js    # IntersectionObserver para animações de scroll
+│       └── main.js          # Carrega /data/, renderiza projetos e textos
+└── data/
+    ├── projects.json        # Dados dos projetos
+    └── texts.json           # Textos (sobre, contato)
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 🚀 Como rodar
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Não precisa instalar dependências. Qualquer servidor estático serve:
 
-Any static assets, like images, can be placed in the `public/` directory.
+```bash
+# Python 3
+python3 -m http.server 8080
 
-## 🧞 Commands
+# Node.js
+npx serve
 
-All commands are run from the root of the project, from a terminal:
+# PHP
+php -S localhost:8080
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Abra: **http://localhost:8080**
 
-## 👀 Want to learn more?
+> Também funciona abrindo `index.html` diretamente no navegador (alguns recursos como fetch de `/data/` podem exigir servidor local por CORS).
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## ✨ Funcionalidades
+
+- **Tema claro/escuro** — Persiste no `localStorage`, respeita `prefers-color-scheme`, sem flash ao carregar
+- **Responsivo (mobile-first)** — Breakpoints: 640px, 768px, 1024px, 1280px
+- **Acessível** — Foco visível, semântica HTML, ARIA labels, `prefers-reduced-motion`
+- **Animações** — Fade-in-up com stagger via `IntersectionObserver`
+- **Dados separados** — Projetos e textos em `/data/*.json`, carregados via `fetch()`
+- **Design tokens** — Cores, tipografia, espaçamento, transições centralizados em `tokens.css`
+
+## 🎨 Personalização
+
+| Onde | O quê |
+|------|-------|
+| `assets/css/tokens.css` | Cores, fontes, espaçamentos, raios, transições |
+| `data/projects.json` | Projetos (título, descrição, tech stack, GitHub, highlights) |
+| `data/texts.json` | Textos "Sobre" e "Contato" |
+| `public/alex_reis_dev_cv.pdf` | Substitua pelo seu currículo |
