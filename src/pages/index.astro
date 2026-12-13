@@ -1,0 +1,25 @@
+---
+// Main page — Single page portfolio composition
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import Hero from '../components/sections/Hero.astro';
+import About from '../components/sections/About.astro';
+import Education from '../components/sections/Education.astro';
+import Projects from '../components/sections/Projects.astro';
+import Contact from '../components/sections/Contact.astro';
+---
+
+<Layout
+  title="Alex Reis Cavalcante — Desenvolvedor Backend"
+  description="Construo sistemas backend com Java e Spring Boot. Estudante de Ciência da Computação na UFCA."
+  canonicalURL="https://alexreisc.dev"
+>
+  <Header slot="header" />
+  <Hero />
+  <About />
+  <Education />
+  <Projects />
+  <Contact />
+  <Footer slot="footer" />
+</Layout>

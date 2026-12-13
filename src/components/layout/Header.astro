@@ -1,0 +1,109 @@
+---
+// Site Header — Name, headline, social links, theme toggle
+import ThemeToggle from '../ui/ThemeToggle.astro';
+import SocialLink from '../ui/SocialLink.astro';
+
+const socialLinks = [
+  { href: 'https://github.com/AlexReisC', label: 'GitHub', icon: 'github' as const },
+  { href: 'https://www.linkedin.com/in/alex-reis-cavalcante/', label: 'LinkedIn', icon: 'linkedin' as const },
+  { href: 'mailto:reisc2018@gmail.com', label: 'E-mail', icon: 'email' as const },
+];
+---
+
+<header class="header" role="banner">
+  <div class="container header-inner">
+    <div class="header-brand">
+      <h1 class="name">Alex Reis Cavalcante</h1>
+      <p class="headline">Construo sistemas backend com Java e Spring Boot.</p>
+    </div>
+
+    <nav class="header-nav" aria-label="Links de contato e redes sociais">
+      <ul class="social-list" role="list">
+        {socialLinks.map(({ href, label, icon }) => (
+          <li>
+            <SocialLink href={href} label={label} icon={icon} />
+          </li>
+        ))}
+        <li>
+          <ThemeToggle />
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+    transition: var(--transition-colors), box-shadow var(--transition-base);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .header-inner {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  .header-brand {
+    flex: 1;
+  }
+
+  .name {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-text);
+    margin-bottom: var(--space-1);
+  }
+
+  @media (min-width: 768px) {
+    .name {
+      font-size: var(--text-2xl);
+    }
+  }
+
+  .headline {
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-normal);
+    max-width: 40ch;
+  }
+
+  @media (min-width: 768px) {
+    .headline {
+      font-size: var(--text-base);
+    }
+  }
+
+  .header-nav {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  @media (min-width: 768px) {
+    .header-nav {
+      width: auto;
+    }
+  }
+
+  .social-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+</style>

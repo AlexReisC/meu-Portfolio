@@ -1,0 +1,17 @@
+{
+  "name": "Alex Reis Cavalcante — Portfólio",
+  "short_name": "Alex Reis",
+  "description": "Portfólio de desenvolvedor backend — Java, Spring Boot, microsserviços",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAFA",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

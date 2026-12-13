@@ -1,0 +1,3 @@
+Sou Alex, estudante de Ciência da Computação na Universidade Federal do Cariri (UFCA), em Juazeiro do Norte, no Ceará. Me interesso por desenvolvimento backend e trabalho principalmente com Java, Spring Boot e PostgreSQL, usando Docker e testes automatizados no dia a dia dos meus projetos.
+
+Gosto de entender como os sistemas funcionam por dentro e de construir soluções que resolvem problemas reais, como um bot para consultar o cardápio do restaurante universitário e um chat em tempo real com microsserviços. Estou em busca de uma oportunidade como desenvolvedor backend, aberto a vagas presenciais e remotas, e com vontade de aprender com um time e crescer na carreira.

@@ -1,0 +1,102 @@
+---
+// Site Footer — Contact text and links
+import SocialLink from '../ui/SocialLink.astro';
+
+const socialLinks = [
+  { href: 'https://github.com/AlexReisC', label: 'GitHub', icon: 'github' as const },
+  { href: 'https://www.linkedin.com/in/alex-reis-cavalcante/', label: 'LinkedIn', icon: 'linkedin' as const },
+  { href: 'mailto:reisc2018@gmail.com', label: 'E-mail', icon: 'email' as const },
+];
+
+const contactText = 'Vamos conversar? Me escreva por e-mail ou pelo LinkedIn.';
+---
+
+<footer class="footer" role="contentinfo">
+  <div class="container footer-inner">
+    <p class="contact-text">{contactText}</p>
+
+    <nav class="footer-nav" aria-label="Links de contato">
+      <ul class="social-list" role="list">
+        {socialLinks.map(({ href, label, icon }) => (
+          <li>
+            <SocialLink href={href} label={label} icon={icon} />
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <p class="copyright">
+      © {new Date().getFullYear()} Alex Reis Cavalcante. Construído com Astro.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: var(--space-6) 0;
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+    transition: var(--transition-colors);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .footer-inner {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+    }
+  }
+
+  .contact-text {
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-muted);
+    max-width: 50ch;
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .contact-text {
+      text-align: left;
+    }
+  }
+
+  .footer-nav {
+    order: -1;
+  }
+
+  @media (min-width: 768px) {
+    .footer-nav {
+      order: 0;
+    }
+  }
+
+  .social-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  @media (min-width: 768px) {
+    .social-list {
+      justify-content: flex-end;
+    }
+  }
+
+  .copyright {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+</style>
